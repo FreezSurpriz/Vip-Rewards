@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Rewards Levels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #121032;
+    }
+
+    #html-content-type-area {
+      --page-bg: #121032;
+      --card-dark: #00092b;
+      --card-mid: #171433;
+      --bronze: #ddb08c;
+      --bronze-deep: #a66f49;
+      --white: #ffffff;
+      --muted: #7381af;
+      --muted-soft: #55618d;
+      --star-off: #2d396b;
+      --shadow: 0 24px 44px rgba(0, 0, 0, 0.28);
+      background:
+        radial-gradient(circle at 50% 56%, rgba(98, 75, 194, 0.2), transparent 24%),
+        linear-gradient(180deg, #121032 0%, #121032 100%);
+      background-size: auto, auto;
+      color: var(--white);
+      font-family: "Poppins", sans-serif;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #html-content-type-area * {
+      box-sizing: border-box;
+    }
+
+    #html-content-type-area .bronze-layout {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 36px 16px 28px;
+    }
+
+    #html-content-type-area .bronze-banner {
+      width: 100%;
+      max-width: 390px;
+      display: block;
+      margin: 0 auto 24px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 18px 34px rgba(9, 3, 35, 0.26);
+    }
+
+    #html-content-type-area .bronze-cards-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    #html-content-type-area .bronze-tier {
+      width: 322px;
+    }
+
+    #html-content-type-area .bronze-carousel-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      #html-content-type-area .bronze-cards-row {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 16px 8px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      #html-content-type-area .bronze-cards-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      #html-content-type-area .bronze-tier {
+        width: min(322px, calc(100vw - 72px));
+        flex: 0 0 min(322px, calc(100vw - 72px));
+        scroll-snap-align: start;
+      }
+
+      #html-content-type-area .bronze-carousel-nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      #html-content-type-area .bronze-carousel-btn {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        opacity: 0.9;
+        transition: opacity 0.2s ease;
+      }
+
+      #html-content-type-area .bronze-carousel-btn img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      #html-content-type-area .bronze-carousel-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+
+    @media (max-width: 390px) {
+      #html-content-type-area .bronze-carousel-btn {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    #html-content-type-area .bronze-badge-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 62px;
+      margin-bottom: -26px;
+      text-align: center;
+    }
+
+    #html-content-type-area .bronze-badge {
+      width: 100px;
+      display: inline-block;
+      vertical-align: top;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4));
+    }
+
+    #html-content-type-area .bronze-card {
+      position: relative;
+      width: 100%;
+      max-width: 322px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 0;
+      padding: 48px 16px 16px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: #000824;
+      overflow: hidden;
+      box-shadow: 0px 4px 14.8px -2px #6939284D;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-card {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#000824, #000824) padding-box,
+        linear-gradient(270deg, #C48DFF 0%, #FFFFFF 54.18%, #A6B9D7 100%) border-box;
+    }
+
+    #html-content-type-area .bronze-rank-chip {
+      position: absolute;
+      top: -1px;
+      right: 0;
+      min-width: 78px;
+      height: 26px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 10px 0 22px;
+      background: linear-gradient(274.33deg, #C48DFF 9.67%, #D8B4FF 30.46%, #DBBBFF 60.21%, #DBBAFF 84.23%);
+      color: #10153a;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      z-index: 3;
+      box-shadow: 0px 1px 2px 0px #1018280D, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    @media (max-width: 600px) {
+      #html-content-type-area .bronze-rank-chip {
+        min-width: 78px;
+        height: 26px;
+        border-radius: 0 10px 0 20px;
+        font-size: 12px;
+      }
+    }
+
+    #html-content-type-area .bronze-card::after {
+      content: "";
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 290px;
+      height: 210px;
+      border-radius: 0 24px 10px 180px;
+      background: radial-gradient(circle at 108% -8%,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(177, 116, 84, 0.3) 28%,
+          rgba(0, 8, 36, 0.16) 74%,
+          rgba(0, 8, 36, 0) 100%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-card::after {
+      background: radial-gradient(circle at 108% -8%,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(186, 186, 186, 0.3) 28%,
+          rgba(0, 8, 36, 0.16) 74%,
+          rgba(0, 8, 36, 0) 100%);
+      width: 230px;
+      height: 210px;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-card {
+      box-shadow: 0px 4px 14.8px -2px #FFFFFF1A;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-card::after {
+      background: radial-gradient(circle at 108% -8%,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(232, 200, 74, 0.28) 28%,
+          rgba(0, 8, 36, 0.16) 74%,
+          rgba(0, 8, 36, 0) 100%);
+      width: 230px;
+      height: 210px;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-card {
+      box-shadow: 0px 4px 14.8px -2px #E8C84A4D;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-card::after {
+      background: radial-gradient(circle at 108% -8%,
+          rgba(255, 255, 255, 0.44) 0%,
+          #99A9B34D 28%,
+          rgba(0, 8, 36, 0.16) 74%,
+          rgba(0, 8, 36, 0) 100%);
+      width: 230px;
+      height: 210px;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-card {
+      box-shadow: 0px 4px 14.8px -2px #99A9B34D;
+    }
+
+    #html-content-type-area .bronze-title {
+      margin: -3px 0 0;
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    #html-content-type-area .bronze-wp {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-left: 2px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    #html-content-type-area .bronze-lightning {
+      width: 20px;
+      height: 32px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .bronze-info {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .bronze-info-btn {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      line-height: 0;
+    }
+
+    #html-content-type-area .bronze-info-btn:focus-visible {
+      outline: 2px solid #8e82ff;
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+
+    #html-content-type-area .bronze-section-title {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    #html-content-type-area .bronze-cashback {
+      margin-top: 12px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: #000C20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 600;
+      color: var(--bronze);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      box-shadow: 10px 10px 20px 0 rgba(108, 95, 178, 0.2);
+    }
+
+    #html-content-type-area .bronze-cashback::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg,
+          rgba(0, 12, 36, 0) 0%,
+          rgba(0, 12, 36, 0) 20%,
+          #ab7d62 50%,
+          rgba(0, 12, 36, 0) 80%,
+          rgba(0, 12, 36, 0) 100%);
+      pointer-events: none;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-cashback::before,
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-cashback::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg,
+          rgba(0, 12, 36, 0) 0%,
+          rgba(0, 12, 36, 0) 20%,
+          #ffffff 50%,
+          rgba(0, 12, 36, 0) 80%,
+          rgba(0, 12, 36, 0) 100%);
+      pointer-events: none;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-cashback,
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-perks-title {
+      color: #F4F4F4;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-cashback,
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-perks-title {
+      color: #FFE871;
+
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-cashback {
+      color: #C692FE;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-perks-title {
+      background: linear-gradient(90deg, #97B1BE -52.72%, #FFFFFF -28.55%, #707D85 11.72%, #FFFFFF 41.25%, #8E9FAA 73.47%, #C3CED5 105.68%, #FFFFFF 135.22%, #CAD7DE 172.8%, #FFFFFF 215.76%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #html-content-type-area .bronze-perks-title {
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--bronze);
+      position: relative;
+      z-index: 1;
+    }
+
+    #html-content-type-area .bronze-perks {
+      display: flex;
+      flex-direction: column;
+      margin-top: 16px;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #html-content-type-area .bronze-perk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #html-content-type-area .bronze-perk-locked+.bronze-perk-locked {
+      margin-top: -4px;
+    }
+
+    #html-content-type-area .bronze-perk-name {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--white);
+    }
+
+    #html-content-type-area .bronze-stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .bronze-stars img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    #html-content-type-area .bronze-perk-muted {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.18;
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    #html-content-type-area .bronze-lock {
+      width: 24px;
+      height: 24px;
+      display: block;
+      opacity: 0.95;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .bronze-button {
+      display: block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 24px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 600;
+      color: #07133c;
+      background: linear-gradient(270deg, #3E1207 -13.17%, #784E39 -4.11%, #C08D62 29.84%, #FFEDD2 50.21%, #CEA588 77.37%, #885539 95.47%);
+      position: relative;
+      z-index: 1;
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(2) .bronze-button {
+      background: linear-gradient(270deg, #717171 -69.33%, #777777 13.83%, #FFFFFF 52.59%, #E9E9E9 61.05%, #B2B2B2 77.99%, #767676 94.92%);
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(3) .bronze-button {
+      background: linear-gradient(90deg, #F5C948 -41.83%, #EABD3F -39%, #CE9E2A -33.32%, #A16C08 -27.65%, #966000 -24.81%, #AB7810 -14.89%, #E3B53A 6.39%, #F6CE4F 13.48%, #F9DC65 19.16%, #FBE776 23.41%, #FDEF82 30.5%, #FEF389 39.01%, #FFF58B 64.54%, #FDED7F 73.05%, #F8D960 90.07%, #F5C948 100%);
+    }
+
+    #html-content-type-area .bronze-tier:nth-child(4) .bronze-button {
+      background: linear-gradient(90deg, #C48DFF 0%, #FFFFFF 54.18%, #A6B9D7 100%);
+    }
+
+    #html-content-type-area .level-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 18, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+
+    #html-content-type-area .level-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #html-content-type-area .level-modal {
+      width: min(100%, 760px);
+      max-height: calc(100vh - 28px);
+      overflow: auto;
+      border-radius: 14px;
+      border: 2px solid #45429d;
+      background: #00071F;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      padding: 10px 10px 12px;
+    }
+
+    #html-content-type-area .level-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px 9px;
+      border-bottom: 2px solid #6C5FB299;
+      margin-bottom: 10px;
+    }
+
+    #html-content-type-area .level-modal-title {
+      margin: 0;
+      line-height: 1;
+      font-size: clamp(16px, 16px, 16px);
+      font-weight: 600;
+      color: #f3f5ff;
+    }
+
+    #html-content-type-area .level-modal-close {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      color: #eff1fa;
+      font-size: 32px;
+      line-height: 0.72;
+      font-weight: 200;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    #html-content-type-area .level-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #html-content-type-area .level-modal-card {
+      border-radius: 10px;
+      background: #FFFFFF0F;
+      padding: 8px 10px;
+      min-height: 66px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    #html-content-type-area .level-modal-grid .level-modal-card:nth-child(odd) {
+      padding-left: 14px;
+    }
+
+    #html-content-type-area .level-modal-grid .level-modal-card:nth-child(even) {
+      padding-right: 14px;
+    }
+
+    #html-content-type-area .level-modal-level {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.14;
+      font-weight: 600;
+      color: #f6f8ff;
+    }
+
+    #html-content-type-area .level-modal-level-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #html-content-type-area .level-modal-bolt {
+      width: clamp(14px, 1.2vw, 20px);
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .level-modal-points {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: #efda74;
+    }
+
+    #html-content-type-area .level-modal-label {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: #97a2bf;
+    }
+
+    #html-content-type-area .level-modal-reward {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.16;
+      font-weight: 600;
+      color: #f6f8ff;
+    }
+
+    @media (max-width: 920px) {
+      #html-content-type-area .level-modal {
+        width: min(100%, 560px);
+        max-height: calc(100vh - 22px);
+        padding: 8px;
+        border-radius: 10px;
+      }
+
+      #html-content-type-area .level-modal-header {
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+      }
+
+      #html-content-type-area .level-modal-close {
+        width: 26px;
+        height: 26px;
+        font-size: 28px;
+      }
+
+      #html-content-type-area .level-modal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      #html-content-type-area .level-modal-card {
+        min-height: 58px;
+        padding: 7px 8px;
+      }
+
+      #html-content-type-area .level-modal-level {
+        font-size: 14px;
+        line-height: 1.14;
+        font-weight: 600;
+      }
+
+      #html-content-type-area .level-modal-level-row {
+        gap: 6px;
+      }
+
+      #html-content-type-area .level-modal-bolt {
+        width: clamp(12px, 1.7vw, 16px);
+      }
+
+      #html-content-type-area .level-modal-points {
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      #html-content-type-area .level-modal-label {
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      #html-content-type-area .level-modal-reward {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #html-content-type-area .level-modal-overlay {
+        padding: 16px;
+      }
+
+      #html-content-type-area .level-modal {
+        width: 100%;
+        max-height: calc(100vh - 32px);
+        padding: 7px;
+        border-radius: 10px;
+      }
+
+      #html-content-type-area .level-modal-header {
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+      }
+
+      #html-content-type-area .level-modal-title {
+        font-size: clamp(16px, 16px, 16px);
+        font-weight: 600;
+      }
+
+      #html-content-type-area .level-modal-close {
+        width: 22px;
+        height: 22px;
+        font-size: 24px;
+      }
+
+      #html-content-type-area .level-modal-card {
+        min-height: 52px;
+        border-radius: 8px;
+        padding: 6px;
+        gap: 1px;
+      }
+
+      #html-content-type-area .level-modal-level {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      #html-content-type-area .level-modal-level-row {
+        gap: 5px;
+      }
+
+      #html-content-type-area .level-modal-bolt {
+        width: clamp(10px, 3vw, 14px);
+      }
+
+      #html-content-type-area .level-modal-points {
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      #html-content-type-area .level-modal-label {
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      #html-content-type-area .level-modal-reward {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    }
+
+    @media (max-width: 390px) {
+      #html-content-type-area .level-modal-overlay {
+        padding: 16px;
+      }
+
+      #html-content-type-area .level-modal {
+        padding: 6px;
+      }
+
+      #html-content-type-area .level-modal-grid {
+        gap: 5px;
+      }
+
+      #html-content-type-area .level-modal-card {
+        min-height: 48px;
+        padding: 5px;
+      }
+    }
+
+    #html-content-type-area .wp-modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(3, 4, 18, 0.52);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1001;
+    }
+
+    #html-content-type-area .wp-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #html-content-type-area .wp-modal {
+      width: min(100%, 760px);
+      border-radius: 8px;
+      border: 1px solid #6C5FB299;
+      background: #000824;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      padding: 16px 18px 18px;
+    }
+
+    #html-content-type-area .wp-modal-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 34px;
+      margin-bottom: 10px;
+    }
+
+    #html-content-type-area .wp-modal-bolt {
+      width: 24px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    #html-content-type-area .wp-modal-title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: #f5f7ff;
+      text-align: center;
+    }
+
+    #html-content-type-area .wp-modal-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #f5f7ff;
+      width: 34px;
+      height: 34px;
+      font-size: 34px;
+      line-height: 0.8;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    #html-content-type-area .wp-modal-body {
+      font-size: 12px;
+      line-height: 1.38;
+      font-weight: 400;
+      color: #f5f7ff;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    #html-content-type-area .wp-modal-body p {
+      margin: 0;
+      text-align: center;
+    }
+
+    #html-content-type-area .wp-modal-body p+p {
+      margin-top: 8px;
+    }
+
+    #html-content-type-area .wp-modal-highlight {
+      color: #C99DFF;
+    }
+
+    @media (max-width: 600px) {
+      #html-content-type-area .wp-modal {
+        width: 100%;
+        padding: 12px 12px 14px;
+        border-radius: 12px;
+      }
+
+      #html-content-type-area .wp-modal-header {
+        gap: 8px;
+        min-height: 26px;
+        margin-bottom: 8px;
+      }
+
+      #html-content-type-area .wp-modal-bolt {
+        width: 18px;
+      }
+
+      #html-content-type-area .wp-modal-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      #html-content-type-area .wp-modal-close {
+        width: 26px;
+        height: 26px;
+        font-size: 28px;
+      }
+
+      #html-content-type-area .wp-modal-body {
+        font-size: 12px;
+        font-weight: 400;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="html-content-type-area">
+    <div class="bronze-layout">
+      <img class="bronze-banner" src="img/Banner NIGHT CLUB Mobile.png" alt="NightWin VIP Rewards banner">
+
+      <div class="bronze-cards-row">
+        <div class="bronze-tier">
+          <div class="bronze-badge-wrap">
+            <img class="bronze-badge" src="img/Top_bronze.png" alt="Bronze badge">
+          </div>
+          <section class="bronze-card">
+            <h1 class="bronze-title">Bronze</h1>
+            <div class="bronze-wp">
+              <img class="bronze-lightning" src="img/lightning.png" alt="">
+              <span>WP: 300</span>
+              <button class="bronze-info-btn js-open-wp-modal" type="button" aria-label="What are Wager Points?">
+                <img class="bronze-info" src="img/info.png" alt="">
+              </button>
+            </div>
+            <h2 class="bronze-section-title">Your Cashback</h2>
+            <div class="bronze-cashback">Up to: 3%</div>
+            <h2 class="bronze-perks-title">Level perks</h2>
+            <div class="bronze-perks">
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Level up rewards</div>
+                <div class="bronze-stars"><img src="img/Bronze_Star.png" alt=""><img src="img/Bronze_Star_Outline.png"
+                    alt=""><img src="img/Bronze_Star_Outline.png" alt=""><img src="img/Bronze_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Birthday gift</div>
+                <div class="bronze-stars"><img src="img/Bronze_Star.png" alt=""><img src="img/Bronze_Star_Outline.png"
+                    alt=""><img src="img/Bronze_Star_Outline.png" alt=""><img src="img/Bronze_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Tournaments</div>
+                <div class="bronze-stars"><img src="img/Bronze_Star.png" alt=""><img src="img/Bronze_Star_Outline.png"
+                    alt=""><img src="img/Bronze_Star_Outline.png" alt=""><img src="img/Bronze_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Weekend reload</div>
+                <div class="bronze-stars"><img src="img/Bronze_Star.png" alt=""><img src="img/Bronze_Star_Outline.png"
+                    alt=""><img src="img/Bronze_Star_Outline.png" alt=""><img src="img/Bronze_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Daily wheel</div>
+                <div class="bronze-stars"><img src="img/Bronze_Star.png" alt=""><img src="img/Bronze_Star_Outline.png"
+                    alt=""><img src="img/Bronze_Star_Outline.png" alt=""><img src="img/Bronze_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Bonus shop access</div>
+              </div>
+              <div class="bronze-perk bronze-perk-locked">
+                <div class="bronze-perk-muted">VIP Personal manager</div><img class="bronze-lock"
+                  src="img/si_lock-fill.svg" alt="" aria-hidden="true">
+              </div>
+              <div class="bronze-perk bronze-perk-locked">
+                <div class="bronze-perk-muted">VIP promotions</div><img class="bronze-lock" src="img/si_lock-fill.svg"
+                  alt="" aria-hidden="true">
+              </div>
+            </div>
+            <a class="bronze-button js-open-level-modal" href="#" data-tier="Bronze">Reward details</a>
+          </section>
+        </div>
+
+        <div class="bronze-tier">
+          <div class="bronze-badge-wrap">
+            <img class="bronze-badge" src="img/Top_silver.png" alt="Silver badge">
+          </div>
+          <section class="bronze-card">
+            <h1 class="bronze-title">Silver</h1>
+            <div class="bronze-wp">
+              <img class="bronze-lightning" src="img/lightning.png" alt="">
+              <span>WP: 6,000</span>
+              <button class="bronze-info-btn js-open-wp-modal" type="button" aria-label="What are Wager Points?">
+                <img class="bronze-info" src="img/info.png" alt="">
+              </button>
+            </div>
+            <h2 class="bronze-section-title">Your Cashback</h2>
+            <div class="bronze-cashback">Up to: 6%</div>
+            <h2 class="bronze-perks-title">Level perks</h2>
+            <div class="bronze-perks">
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Level up rewards</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Birthday gift</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP Tournaments</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Weekend reload</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Daily wheel</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP promotions</div>
+                <div class="bronze-stars"><img src="img/Silver_Star.png" alt=""><img src="img/Silver_Star.png"
+                    alt=""><img src="img/Silver_Star_Outline.png" alt=""><img src="img/Silver_Star_Outline.png" alt="">
+                </div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Bonus shop access</div>
+              </div>
+              <div class="bronze-perk bronze-perk-locked">
+                <div class="bronze-perk-muted">VIP Personal manager</div><img class="bronze-lock"
+                  src="img/si_lock-fill.svg" alt="" aria-hidden="true">
+              </div>
+
+            </div>
+            <a class="bronze-button js-open-level-modal" href="#" data-tier="Silver">Reward details</a>
+          </section>
+        </div>
+
+        <div class="bronze-tier">
+          <div class="bronze-badge-wrap">
+            <img class="bronze-badge" src="img/Top_gold.png" alt="Gold badge">
+          </div>
+          <section class="bronze-card">
+            <h1 class="bronze-title">Gold</h1>
+            <div class="bronze-wp">
+              <img class="bronze-lightning" src="img/lightning.png" alt="">
+              <span>WP: 150,000</span>
+              <button class="bronze-info-btn js-open-wp-modal" type="button" aria-label="What are Wager Points?">
+                <img class="bronze-info" src="img/info.png" alt="">
+              </button>
+            </div>
+            <h2 class="bronze-section-title">Your Cashback</h2>
+            <div class="bronze-cashback">Up to: 9%</div>
+            <h2 class="bronze-perks-title">Level perks</h2>
+            <div class="bronze-perks">
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Level up rewards</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Birthday gift</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP Tournaments</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Weekend reload</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Daily wheel</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP promotions</div>
+                <div class="bronze-stars"><img src="img/Gold_Star.png" alt=""><img src="img/Gold_Star.png" alt=""><img
+                    src="img/Gold_Star.png" alt=""><img src="img/Gold_Star_Outline.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Bonus shop access</div>
+              </div>
+              <div class="bronze-perk bronze-perk-locked">
+                <div class="bronze-perk-name">VIP Personal manager</div>
+              </div>
+
+            </div>
+            <a class="bronze-button js-open-level-modal" href="#" data-tier="Gold">Reward details</a>
+          </section>
+        </div>
+
+        <div class="bronze-tier">
+          <div class="bronze-badge-wrap">
+            <img class="bronze-badge" src="img/Top_platina.png" alt="Platinum badge">
+          </div>
+          <section class="bronze-card">
+            <div class="bronze-rank-chip">Your Rank</div>
+            <h1 class="bronze-title">Platinum</h1>
+            <div class="bronze-wp">
+              <img class="bronze-lightning" src="img/lightning.png" alt="">
+              <span>WP: 2,000,000</span>
+              <button class="bronze-info-btn js-open-wp-modal" type="button" aria-label="What are Wager Points?">
+                <img class="bronze-info" src="img/info.png" alt="">
+              </button>
+            </div>
+            <h2 class="bronze-section-title">Your Cashback</h2>
+            <div class="bronze-cashback">Up to: 20%</div>
+            <h2 class="bronze-perks-title">Level perks</h2>
+            <div class="bronze-perks">
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Level up rewards</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Birthday gift</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP Tournaments</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Weekend reload</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Daily wheel</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">VIP promotions</div>
+                <div class="bronze-stars"><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png"
+                    alt=""><img src="img/Platinum_Star.png" alt=""><img src="img/Platinum_Star.png" alt=""></div>
+              </div>
+
+              <div class="bronze-perk">
+                <div class="bronze-perk-name">Bonus shop access</div>
+              </div>
+              <div class="bronze-perk bronze-perk-locked">
+                <div class="bronze-perk-name">VIP Personal manager</div>
+              </div>
+
+            </div>
+            <a class="bronze-button js-open-level-modal" href="#" data-tier="Platinum">Reward details</a>
+          </section>
+        </div>
+      </div>
+
+      <div class="bronze-carousel-nav" aria-label="VIP cards navigation">
+        <button class="bronze-carousel-btn" type="button" id="carouselPrev" aria-label="Previous card">
+          <img src="img/Left.png" alt="">
+        </button>
+        <button class="bronze-carousel-btn" type="button" id="carouselNext" aria-label="Next card">
+          <img src="img/right_arrow (1).png" alt="">
+        </button>
+      </div>
+    </div>
+
+    <div class="level-modal-overlay" id="levelModalOverlay" aria-hidden="true">
+      <div class="level-modal" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+        <div class="level-modal-header">
+          <h2 class="level-modal-title" id="levelModalTitle">Bronze</h2>
+          <button class="level-modal-close" type="button" id="levelModalClose" aria-label="Close popup">&times;</button>
+        </div>
+        <div class="level-modal-grid" id="levelModalGrid"></div>
+      </div>
+    </div>
+
+    <div class="wp-modal-overlay" id="wpModalOverlay" aria-hidden="true">
+      <div class="wp-modal" role="dialog" aria-modal="true" aria-labelledby="wpModalTitle">
+        <div class="wp-modal-header">
+          <img class="wp-modal-bolt" src="img/lightning.png" alt="" aria-hidden="true">
+          <h2 class="wp-modal-title" id="wpModalTitle">What are Wager Points?</h2>
+          <button class="wp-modal-close" type="button" id="wpModalClose" aria-label="Close popup">&times;</button>
+        </div>
+        <div class="wp-modal-body">
+          <p>Every bet you place earns you Wager Points.</p>
+          <p>The more you play, the more WP you collect, moving you up through the ranks.</p>
+          <p>For every <span class="wp-modal-highlight">£5 turnover</span>, you earn <span
+              class="wp-modal-highlight">1 WP and 1 Coin.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var levelOverlay = document.getElementById("levelModalOverlay");
+      var title = document.getElementById("levelModalTitle");
+      var grid = document.getElementById("levelModalGrid");
+      var levelCloseBtn = document.getElementById("levelModalClose");
+      var levelOpenButtons = document.querySelectorAll(".js-open-level-modal");
+      var wpOverlay = document.getElementById("wpModalOverlay");
+      var wpCloseBtn = document.getElementById("wpModalClose");
+      var wpOpenButtons = document.querySelectorAll(".js-open-wp-modal");
+      var cardsRow = document.querySelector(".bronze-cards-row");
+      var carouselPrevBtn = document.getElementById("carouselPrev");
+      var carouselNextBtn = document.getElementById("carouselNext");
+
+      var tierRewards = {
+        Bronze: [
+          { level: "Bronze 1", points: "300 Wager Points", reward: "10 Free Spins" },
+          { level: "Bronze 2", points: "1.500 Wager Points", reward: "20 Free Spins" },
+          { level: "Bronze 3", points: "3.000 Wager Points", reward: "30 Free Spins" }
+        ],
+        Silver: [
+          { level: "Silver 1", points: "6.000 Wager Points", reward: "40 Free Spins" },
+          { level: "Silver 2", points: "30.000 Wager Points", reward: "60 Free Spins" },
+          { level: "Silver 3", points: "100.000 Wager Points", reward: "80 Free Spins" }
+        ],
+        Gold: [
+          { level: "Gold 1", points: "150.000 Wager Points", reward: "£50 Bonus" },
+          { level: "Gold 2", points: "350.000 Wager Points", reward: "£250 Bonus" },
+          { level: "Gold 3", points: "650.000 Wager Points", reward: "£500 Bonus" }
+        ],
+        Platinum: [
+          { level: "Platinum 1", points: "2.000.000 Wager Points", reward: "£2.500 Bonus" },
+          { level: "Platinum 2", points: "3.500.000 Wager Points", reward: "£5.000 Bonus" },
+          { level: "Platinum 3", points: "7.000.000 Wager Points", reward: "£10.000 Bonus" }
+        ]
+      };
+
+      function buildCards(tierName) {
+        var rewards = tierRewards[tierName] || tierRewards.Bronze;
+        title.textContent = tierName;
+        grid.innerHTML = "";
+
+        rewards.forEach(function (item) {
+          var levelCard = document.createElement("article");
+          levelCard.className = "level-modal-card";
+
+          var level = document.createElement("h3");
+          level.className = "level-modal-level";
+          var levelRow = document.createElement("span");
+          levelRow.className = "level-modal-level-row";
+
+          var bolt = document.createElement("img");
+          bolt.className = "level-modal-bolt";
+          bolt.src = "img/lightning.png";
+          bolt.alt = "";
+          bolt.setAttribute("aria-hidden", "true");
+
+          var levelText = document.createElement("span");
+          levelText.textContent = item.level;
+
+          levelRow.appendChild(bolt);
+          levelRow.appendChild(levelText);
+          level.appendChild(levelRow);
+
+          var points = document.createElement("p");
+          points.className = "level-modal-points";
+          points.textContent = item.points;
+
+          var rewardCard = document.createElement("article");
+          rewardCard.className = "level-modal-card";
+
+          var label = document.createElement("p");
+          label.className = "level-modal-label";
+          label.textContent = "Level reward";
+
+          var reward = document.createElement("p");
+          reward.className = "level-modal-reward";
+          reward.textContent = item.reward;
+
+          levelCard.appendChild(level);
+          levelCard.appendChild(points);
+          rewardCard.appendChild(label);
+          rewardCard.appendChild(reward);
+          grid.appendChild(levelCard);
+          grid.appendChild(rewardCard);
+        });
+      }
+
+      function syncBodyScroll() {
+        var isAnyModalOpen = levelOverlay.classList.contains("is-open") || wpOverlay.classList.contains("is-open");
+        document.body.style.overflow = isAnyModalOpen ? "hidden" : "";
+      }
+
+      function openLevelModal(tierName) {
+        buildCards(tierName);
+        levelOverlay.classList.add("is-open");
+        levelOverlay.setAttribute("aria-hidden", "false");
+        syncBodyScroll();
+      }
+
+      function closeLevelModal() {
+        levelOverlay.classList.remove("is-open");
+        levelOverlay.setAttribute("aria-hidden", "true");
+        syncBodyScroll();
+      }
+
+      function openWpModal() {
+        wpOverlay.classList.add("is-open");
+        wpOverlay.setAttribute("aria-hidden", "false");
+        syncBodyScroll();
+      }
+
+      function closeWpModal() {
+        wpOverlay.classList.remove("is-open");
+        wpOverlay.setAttribute("aria-hidden", "true");
+        syncBodyScroll();
+      }
+
+      function getSlideStep() {
+        var firstTier = cardsRow ? cardsRow.querySelector(".bronze-tier") : null;
+        if (!firstTier) {
+          return 0;
+        }
+
+        var tierWidth = firstTier.getBoundingClientRect().width;
+        var rowStyle = window.getComputedStyle(cardsRow);
+        var gap = parseFloat(rowStyle.columnGap || rowStyle.gap || "0");
+        return tierWidth + gap;
+      }
+
+      function syncBronzeCardHeight() {
+        if (!cardsRow) {
+          return;
+        }
+
+        var allCards = cardsRow.querySelectorAll(".bronze-card");
+        if (!allCards.length) {
+          return;
+        }
+
+        allCards.forEach(function (card) {
+          card.style.minHeight = "";
+        });
+
+        var bronzeCard = cardsRow.querySelector(".bronze-tier:first-child .bronze-card");
+        if (!bronzeCard) {
+          return;
+        }
+
+        var maxHeight = 0;
+        allCards.forEach(function (card) {
+          maxHeight = Math.max(maxHeight, card.offsetHeight);
+        });
+
+        bronzeCard.style.minHeight = maxHeight + "px";
+      }
+
+      function focusPlatinumCardOnMobile() {
+        if (!cardsRow || window.innerWidth > 768) {
+          return;
+        }
+
+        var step = getSlideStep();
+        if (step > 0) {
+          cardsRow.scrollLeft = step * 3;
+        }
+      }
+
+      function updateCarouselButtons() {
+        if (!cardsRow || !carouselPrevBtn || !carouselNextBtn) {
+          return;
+        }
+
+        if (window.innerWidth > 768) {
+          carouselPrevBtn.disabled = true;
+          carouselNextBtn.disabled = true;
+          return;
+        }
+
+        var maxScrollLeft = cardsRow.scrollWidth - cardsRow.clientWidth;
+        carouselPrevBtn.disabled = cardsRow.scrollLeft <= 2;
+        carouselNextBtn.disabled = cardsRow.scrollLeft >= maxScrollLeft - 2;
+      }
+
+      levelOpenButtons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          openLevelModal(button.getAttribute("data-tier") || "Bronze");
+        });
+      });
+
+      wpOpenButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          openWpModal();
+        });
+      });
+
+      if (cardsRow && carouselPrevBtn && carouselNextBtn) {
+        carouselPrevBtn.addEventListener("click", function () {
+          cardsRow.scrollBy({ left: -getSlideStep(), behavior: "smooth" });
+        });
+
+        carouselNextBtn.addEventListener("click", function () {
+          cardsRow.scrollBy({ left: getSlideStep(), behavior: "smooth" });
+        });
+
+        cardsRow.addEventListener("scroll", updateCarouselButtons);
+        window.addEventListener("resize", updateCarouselButtons);
+        window.addEventListener("resize", syncBronzeCardHeight);
+        window.addEventListener("resize", focusPlatinumCardOnMobile);
+        window.addEventListener("load", syncBronzeCardHeight);
+        syncBronzeCardHeight();
+        focusPlatinumCardOnMobile();
+        updateCarouselButtons();
+      }
+
+      levelCloseBtn.addEventListener("click", closeLevelModal);
+      wpCloseBtn.addEventListener("click", closeWpModal);
+
+      levelOverlay.addEventListener("click", function (event) {
+        if (event.target === levelOverlay) {
+          closeLevelModal();
+        }
+      });
+
+      wpOverlay.addEventListener("click", function (event) {
+        if (event.target === wpOverlay) {
+          closeWpModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") {
+          return;
+        }
+
+        if (wpOverlay.classList.contains("is-open")) {
+          closeWpModal();
+        }
+
+        if (levelOverlay.classList.contains("is-open")) {
+          closeLevelModal();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

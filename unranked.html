@@ -141,7 +141,7 @@
       position: relative;
       z-index: 2;
       margin-top: 62px;
-      margin-bottom: -34px;
+      margin-bottom: -26px;
       text-align: center;
     }
 
@@ -1292,6 +1292,33 @@
         return tierWidth + gap;
       }
 
+      function syncBronzeCardHeight() {
+        if (!cardsRow) {
+          return;
+        }
+
+        var allCards = cardsRow.querySelectorAll(".bronze-card");
+        if (!allCards.length) {
+          return;
+        }
+
+        allCards.forEach(function (card) {
+          card.style.minHeight = "";
+        });
+
+        var bronzeCard = cardsRow.querySelector(".bronze-tier:first-child .bronze-card");
+        if (!bronzeCard) {
+          return;
+        }
+
+        var maxHeight = 0;
+        allCards.forEach(function (card) {
+          maxHeight = Math.max(maxHeight, card.offsetHeight);
+        });
+
+        bronzeCard.style.minHeight = maxHeight + "px";
+      }
+
       function updateCarouselButtons() {
         if (!cardsRow || !carouselPrevBtn || !carouselNextBtn) {
           return;
@@ -1332,6 +1359,9 @@
 
         cardsRow.addEventListener("scroll", updateCarouselButtons);
         window.addEventListener("resize", updateCarouselButtons);
+        window.addEventListener("resize", syncBronzeCardHeight);
+        window.addEventListener("load", syncBronzeCardHeight);
+        syncBronzeCardHeight();
         updateCarouselButtons();
       }
 
